@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lombok Extreme Adventure</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Trip extreme terlengkap di Lombok, Nusa Tenggara Barat: canyoneering, rope swing, ATV, forest camping, dan penginapan di Desa Jeruk Manis, Lombok Timur.">
+<link rel="icon" href="assets/img/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a trip storefront. Cinematic dark chapters for each trip, light sand bands where people compare prices and book. */
+:root {
+  --rock: #11110f;        /* page ground: warm charcoal */
+  --moss: #1a1a17;        /* raised surfaces */
+  --moss-2: #24231f;      /* hover / inner surfaces */
+  --line: #302e29;        /* hairlines */
+  --cream: #f2eee6;       /* text */
+  --mist: #a8a29a;        /* secondary text */
+  --tent: #d98a3d;        /* accent: copper from the logo lettering */
+  --tent-ink: #1a0f05;    /* text on accent */
+  --copper: #e3b66b;      /* prices, eyebrows */
+  --no: #e0907c;          /* exclude marks */
+  --f-display: "Bebas Neue", "Oswald", Impact, "Arial Narrow", sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --wrap: 1240px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+.light { --rock: #f6f3ee; --moss: #ffffff; --moss-2: #efeae2; --line: #e3ddd2; --cream: #1c1917; --mist: #5c5650; --copper: #9a5b13; --no: #b4442c; color-scheme: light; background: var(--rock); color: var(--cream); }
+.light .trip { box-shadow: 0 1px 2px rgba(28,25,23,.06), 0 8px 24px rgba(28,25,23,.06); }
+.light .badge.alt { background: rgba(28,25,23,.78); color: #f6f3ee; }
+.light .btn:hover { background: #c97a2f; }
+body { background: var(--rock); color: var(--cream); font-family: var(--f-body); font-size: 17px; line-height: 1.55; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--rock); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--tent); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-left: var(--gutter); padding-right: var(--gutter-r); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--copper); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; line-height: .92; letter-spacing: .01em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.ico { width: 20px; height: 20px; flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- nav ---------- */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: linear-gradient(var(--rock) 30%, rgba(17,17,15,0)); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 44px; height: 44px; }
+.brand span { font-family: var(--f-display); font-size: 22px; letter-spacing: .06em; line-height: 1; }
+.brand small { display: block; font-family: var(--f-body); font-size: 11px; letter-spacing: .2em; color: var(--mist); }
+.nav-links { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.nav-links a { text-decoration: none; color: var(--mist); padding-block: 6px; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.nav-links a:hover { color: var(--cream); border-color: var(--tent); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--tent); color: var(--tent-ink); font: 700 15px/1 var(--f-body); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform .2s, background .2s; }
+.btn:hover { background: #e89a4e; transform: translateY(-1px); }
+.btn .ico { width: 18px; height: 18px; }
+.btn-ghost { background: transparent; color: var(--cream); border: 1px solid var(--line); }
+.btn-ghost:hover { background: var(--moss-2); }
+
+/* ---------- hero ---------- */
+.hero { position: relative; margin-top: -76px; padding-top: 76px; min-height: min(880px, 100svh); display: flex; overflow: hidden; isolation: isolate; }
+.hero-bg { position: absolute; inset: 0; z-index: -2; }
+.hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1s ease, transform 7s ease-out; filter: brightness(.5) saturate(1.05); }
+.hero-bg img.on { opacity: 1; transform: scale(1); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(17,17,15,.92) 0%, rgba(17,17,15,.55) 55%, rgba(17,17,15,.3) 100%), linear-gradient(0deg, var(--rock) 0%, transparent 35%); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: clamp(24px, 4vw, 56px); align-items: center; width: 100%; padding-block: 48px 40px; }
+.hero-copy { min-width: 0; display: grid; gap: 22px; }
+.hero h1 { font-size: clamp(58px, 9.5vw, 138px); }
+.hero h1 small { display: block; font-size: .42em; color: var(--copper); letter-spacing: .06em; margin-bottom: .1em; }
+.hero h1 em { font-style: normal; color: var(--tent); }
+.hero-lede { max-width: 40ch; color: var(--cream); font-size: clamp(18px, 1.6vw, 22px); font-weight: 500; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-frame { width: clamp(220px, 23vw, 320px); aspect-ratio: 2/3; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6); position: relative; margin: 0; }
+.hero-frame img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
+.hero-frame img.on { opacity: 1; }
+.hero-frame figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(transparent, rgba(0,0,0,.78)); display: grid; gap: 2px; }
+.hero-frame figcaption b { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.hero-frame figcaption span { font-family: var(--f-display); font-size: 26px; color: var(--copper); line-height: 1; }
+.hero-index { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; justify-items: end; }
+.hero-index button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; font-family: var(--f-display); font-size: 22px; color: var(--mist); opacity: .6; transition: opacity .25s, color .25s, font-size .25s; min-height: 44px; }
+.hero-index button::after { content: ""; width: 0; height: 2px; background: var(--cream); transition: width .3s; }
+.hero-index button[aria-current="true"] { opacity: 1; color: var(--cream); font-size: 40px; }
+.hero-index button[aria-current="true"]::after { width: 48px; }
+.hero-index button:focus-visible { outline: 2px solid var(--tent); outline-offset: 4px; }
+.hero-notes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; padding-top: 24px; margin-top: 6px; border-top: 1px solid var(--line); }
+.hero-notes div { font-size: 14px; color: var(--mist); }
+.hero-notes b { display: block; color: var(--cream); font-family: var(--f-display); font-size: 28px; font-weight: 400; line-height: 1; margin-bottom: 4px; }
+
+/* ---------- storefront ---------- */
+section { padding-block: clamp(72px, 9vw, 120px); }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-bottom: 40px; }
+.sec-head h2 { font-size: clamp(48px, 7vw, 96px); }
+.sec-head p { max-width: 46ch; color: var(--mist); }
+.shelf { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 16px; }
+.shelf > .trip { grid-column: span 2; }
+.shelf > .trip:nth-child(n+4) { grid-column: span 3; }
+.shelf > .trip:nth-child(n+4) .trip-img { aspect-ratio: 16/10; }
+.trip { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--moss); border-radius: 6px; overflow: hidden; border: 1px solid var(--line); transition: border-color .25s, transform .25s; }
+.trip:hover { border-color: var(--copper); transform: translateY(-3px); }
+.trip-img { position: relative; aspect-ratio: 4/5; overflow: hidden; }
+.trip-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.trip:hover .trip-img img { transform: scale(1.05); }
+.badge { position: absolute; top: 12px; left: 12px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--tent); color: var(--tent-ink); }
+.badge.alt { background: rgba(17,17,15,.75); color: var(--cream); backdrop-filter: blur(6px); }
+.trip-body { display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; padding: 20px; }
+.trip h3 { font-size: 36px; }
+.trip-desc { font-size: 15px; color: var(--mist); }
+.price { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.price b { font-family: var(--f-display); font-weight: 400; font-size: 34px; color: var(--copper); line-height: 1; font-variant-numeric: tabular-nums; }
+.price span { font-size: 14px; color: var(--mist); }
+.price small { width: 100%; font-size: 13px; color: var(--mist); }
+.trip-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); }
+.trip-acts a.more { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--cream); display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.trip-acts a.more:hover { color: var(--tent); }
+.trip-acts .btn { min-height: 42px; padding: 0 18px; font-size: 13px; }
+
+/* ---------- product pages ---------- */
+.product { border-top: 1px solid var(--line); }
+.product .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.product.flip .pics { order: 2; }
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pics img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; aspect-ratio: 3/4; }
+.pics > img:first-child { grid-column: 1 / -1; aspect-ratio: 4/3.4; }
+.pics.tall > img:first-child { aspect-ratio: 4/5; }
+.spot { position: relative; margin: 0; border-radius: 4px; overflow: hidden; }
+.spot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.spot figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 14px 12px; background: linear-gradient(transparent, rgba(0,0,0,.82)); color: #f2eee6; display: grid; gap: 2px; }
+.spot figcaption b { font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: 1; letter-spacing: .02em; }
+.spot figcaption span { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #e3b66b; }
+.spot-lg { aspect-ratio: 4/3; }
+.spot-lg figcaption b { font-size: 34px; }
+.info { display: grid; gap: 24px; min-width: 0; }
+.info h2 { font-size: clamp(56px, 7.5vw, 104px); }
+.info > p { color: var(--mist); max-width: 54ch; }
+.pricebox { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.pricebox > div { background: var(--moss); padding: 16px 18px; display: grid; gap: 2px; }
+.pricebox dt { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mist); }
+.pricebox dd { margin: 0; font-family: var(--f-display); font-size: 34px; line-height: 1.05; color: var(--copper); font-variant-numeric: tabular-nums; }
+.pricebox dd span { font-family: var(--f-body); font-size: 14px; color: var(--mist); }
+.pricebox .intl { background: var(--moss-2); }
+.pricebox.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pricebox .promo { color: var(--tent); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.lists { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px 32px; }
+.lists h3 { font-family: var(--f-body); font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mist); margin-bottom: 10px; }
+.ck { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 15px; }
+.ck li { display: flex; gap: 10px; align-items: flex-start; }
+.ck .ico { width: 18px; height: 18px; margin-top: 3px; color: var(--tent); }
+.ck.no .ico { color: var(--no); }
+.ck.no li { color: var(--mist); }
+.ck small { display: block; color: var(--mist); font-size: 13px; }
+.info-acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.note { font-size: 14px; color: var(--mist); }
+.intl-box { display: grid; gap: 8px; padding: 16px 18px; border: 1px solid var(--line); border-left: 3px solid var(--copper); border-radius: 6px; background: var(--moss); font-size: 15px; color: var(--mist); }
+.promo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 18px; margin-bottom: 28px; border-radius: 6px; background: var(--tent); color: var(--tent-ink); }
+.promo-bar b { font-family: var(--f-display); font-weight: 400; font-size: 26px; line-height: 1; letter-spacing: .02em; }
+.promo-bar span { font-size: 15px; font-weight: 600; }
+.hero-promo { justify-self: start; display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px; background: var(--tent); color: var(--tent-ink); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.badge.r { left: auto; right: 12px; }
+.intl-box b { color: var(--cream); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 3px; border-width: 1px; margin: 0; }
+.seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.seg label { display: block; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--cream); cursor: pointer; }
+.seg input:checked + span { background: var(--cream); color: var(--rock); font-weight: 700; }
+.seg input:focus-visible + span { outline: 2px solid var(--tent); outline-offset: 2px; }
+.socials { display: flex; flex-wrap: wrap; gap: 8px; }
+.socials a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 6px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; background: var(--moss); }
+.socials .logo { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; }
+.socials .logo svg { width: 18px; height: 18px; }
+.logo.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.logo.tt { background: #010101; }
+.foot-social { display: inline-flex; gap: 8px; vertical-align: middle; }
+.foot-social a { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+.foot-social svg { width: 18px; height: 18px; }
+.socials a:hover { border-color: var(--tent); }
+
+/* rate table */
+.rates { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.rates th, .rates td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.rates thead th { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mist); font-weight: 700; }
+.rates td.num { font-family: var(--f-display); font-size: 26px; color: var(--copper); line-height: 1; white-space: nowrap; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--moss); }
+.tbl .rates tr:last-child td { border-bottom: 0; }
+.facts2 { display: flex; flex-wrap: wrap; gap: 10px; }
+.facts2 span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--moss); border: 1px solid var(--line); font-size: 14px; }
+.facts2 .ico { width: 16px; height: 16px; color: var(--copper); }
+.policy { display: grid; gap: 10px; padding: 18px; border-radius: 6px; background: var(--moss); border-left: 3px solid var(--copper); font-size: 15px; color: var(--mist); }
+.policy b { color: var(--cream); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+
+/* ---------- pickup + rules ---------- */
+.band { background: var(--moss); }
+.band .tbl { background: var(--rock); }
+.two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding: 16px; background: var(--rock); border: 1px solid var(--line); border-radius: 6px; }
+.steps li::before { content: counter(s); font-family: var(--f-display); font-size: 44px; line-height: .9; color: var(--tent); }
+.steps b { display: block; }
+.steps span { color: var(--mist); font-size: 15px; }
+.h-sm { font-size: clamp(40px, 5vw, 64px); margin-bottom: 20px; }
+
+/* ---------- gallery ---------- */
+.gallery-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.gallery-track::-webkit-scrollbar { display: none; }
+.gallery-track figure { flex: 0 0 clamp(220px, 24vw, 300px); margin: 0; scroll-snap-align: start; }
+.gallery-track img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 4px; }
+.gallery-track figcaption { font-size: 13px; color: var(--mist); padding-top: 8px; }
+.g-ctrl { display: flex; gap: 8px; }
+.g-ctrl button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--cream); cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+.g-ctrl button:hover { background: var(--moss); }
+
+/* ---------- meeting point + booking ---------- */
+.book { background: var(--moss); }
+.book .wrap { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.book h2 { font-size: clamp(52px, 7vw, 96px); }
+.loc { display: grid; gap: 22px; min-width: 0; }
+.loc address { font-style: normal; color: var(--mist); }
+.loc address strong { color: var(--cream); display: block; font-size: 19px; }
+.wa-big { display: grid; gap: 4px; padding: 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--rock); }
+.wa-big span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mist); font-weight: 700; }
+.wa-big b { font-family: var(--f-display); font-size: 40px; font-weight: 400; line-height: 1; letter-spacing: .02em; user-select: all; font-variant-numeric: tabular-nums; }
+form { display: grid; gap: 16px; background: var(--rock); border: 1px solid var(--line); border-radius: 6px; padding: clamp(20px, 3vw, 32px); min-width: 0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label, .lbl { display: grid; gap: 6px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mist); }
+input, select, textarea { font: 400 16px/1.4 var(--f-body); color: var(--cream); background: var(--moss); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; min-height: 48px; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--tent); box-shadow: 0 0 0 3px rgba(242,118,46,.25); }
+textarea { resize: vertical; min-height: 84px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+.chips legend { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mist); margin-bottom: 8px; padding: 0; }
+.chips label { display: block; }
+.chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chips span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--cream); cursor: pointer; transition: background .2s, border-color .2s; }
+.chips span em { font-style: normal; font-size: 13px; color: var(--copper); }
+.chips input:checked + span { background: var(--tent); border-color: var(--tent); color: var(--tent-ink); font-weight: 700; }
+.chips input:checked + span em { color: var(--tent-ink); }
+.chips input:focus-visible + span { outline: 2px solid var(--tent); outline-offset: 2px; }
+.stay-fields { display: grid; gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 6px; }
+.est { display: grid; gap: 6px; padding: 16px; border-radius: 6px; background: var(--moss); font-size: 15px; font-variant-numeric: tabular-nums; }
+.est-row { display: flex; justify-content: space-between; gap: 12px; color: var(--mist); }
+.est-row.total { color: var(--cream); font-weight: 700; padding-top: 8px; border-top: 1px solid var(--line); }
+.est-row.dp { color: var(--copper); font-weight: 700; }
+.form-err { color: var(--no); font-size: 14px; min-height: 1.2em; }
+.form-out { display: grid; gap: 10px; padding: 16px; border: 1px dashed var(--copper); border-radius: 4px; font-size: 15px; }
+.form-out pre { white-space: pre-wrap; font: 14px/1.5 var(--f-body); margin: 0; color: var(--mist); }
+.form-out .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+footer { padding-block: 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mist); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--tent); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) { .nav-links { gap: 16px; font-size: 13px; } }
+@media (max-width: 1024px) {
+  .shelf { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .shelf > .trip, .shelf > .trip:nth-child(n+4) { grid-column: auto; }
+  .shelf > .trip:last-child { grid-column: 1 / -1; }
+  .shelf > .trip:nth-child(4) .trip-img { aspect-ratio: 4/5; }
+  .shelf > .trip:last-child .trip-img { aspect-ratio: 16/9; }
+  .hero-frame { display: none; }
+  .nav-links { display: none; }
+}
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0,1fr); }
+  .hero-index { grid-auto-flow: column; justify-content: start; gap: 14px; order: 2; }
+  .hero-index button[aria-current="true"] { font-size: 32px; }
+  .hero-index button[aria-current="true"]::after { width: 24px; }
+  .hero-notes { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .product .wrap, .book .wrap, .two { grid-template-columns: minmax(0,1fr); }
+  .product.flip .pics { order: 0; }
+  .pics { position: static; }
+  .lists { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .shelf { grid-template-columns: minmax(0,1fr); }
+  .shelf > .trip:nth-child(n+4) .trip-img { aspect-ratio: 4/5; }
+  .row { grid-template-columns: minmax(0,1fr); }
+  .brand small { display: none; }
+  .brand span { font-size: 19px; }
+  .nav .btn { padding: 0 16px; }
+  .rates th, .rates td { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .hero-bg img { transform: none !important; }
+}
+/* language switcher */
+.nav .btn { white-space: nowrap; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.lang { position: relative; }
+.lang-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--cream); font: 700 13px/1 var(--f-body, inherit); letter-spacing: .08em; cursor: pointer; transition: border-color .2s, background .2s; }
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { border-color: var(--tent); background: rgba(217,138,61,.1); }
+.lang-btn:focus-visible, .lang-menu button:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+.lang-btn .caret { width: 14px; height: 14px; color: var(--mist); transition: transform .2s; }
+.lang-btn[aria-expanded="true"] .caret { transform: rotate(180deg); }
+.flag { width: 24px; height: 16px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 210px; margin: 0; padding: 6px; list-style: none; border-radius: 8px; background: var(--moss-2); border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.45); z-index: 60; }
+.lang-menu button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--cream); font: 600 15px/1 var(--f-body); text-align: left; cursor: pointer; }
+.lang-menu button:hover { background: rgba(255,255,255,.06); }
+.lang-menu button[aria-pressed="true"] { background: rgba(217,138,61,.16); color: var(--copper); }
+.lang-menu button[aria-pressed="true"]::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--tent); }
+@media (max-width: 420px) { .nav-right { gap: 8px; } .lang-btn { padding: 0 10px; gap: 6px; } .lang-btn .caret { display: none; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="f-id" viewBox="0 0 3 2"><rect width="3" height="2" fill="#fff"/><rect width="3" height="1" fill="#CE1126"/></symbol>
+  <symbol id="f-en" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><clipPath id="uk-s"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="uk-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#uk-s)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Lombok Extreme Adventure">
+      <img src="assets/img/logo-192.png" alt="" width="44" height="44">
+      <span>Lombok Extreme Adventure</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#trip" data-i18n="nav_all">Semua Trip</a></li>
+      <li><a href="#canyoneering">Canyoneering</a></li>
+      <li><a href="#ropeswing">Rope Swing</a></li>
+      <li><a href="#atv">ATV</a></li>
+      <li><a href="#camping">Camping</a></li>
+      <li><a href="#penginapan" data-i18n="nav_stay">Penginapan</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang">
+        <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">
+          <svg class="flag" aria-hidden="true"><use id="lang-flag" href="#f-id"/></svg><span id="lang-code">ID</span>
+          <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sr" data-i18n="lang_label">Pilih bahasa</span>
+        </button>
+        <ul class="lang-menu" id="lang-menu" hidden>
+          <li><button type="button" data-lang="id" aria-pressed="true"><svg class="flag" aria-hidden="true"><use href="#f-id"/></svg>Bahasa Indonesia</button></li>
+          <li><button type="button" data-lang="en" aria-pressed="false"><svg class="flag" aria-hidden="true"><use href="#f-en"/></svg>English</button></li>
+        </ul>
+      </div>
+      <a class="btn" href="#booking" data-i18n="nav_book">Booking</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-label="Lombok Extreme Adventure">
+    <div class="hero-bg" aria-hidden="true">
+      <img class="on" src="assets/img/canyon-rappel.webp" alt="" style="object-position:50% 30%">
+      <img src="assets/img/swing-red.webp" alt="" style="object-position:50% 35%">
+      <img src="assets/img/atv-convoy.webp" alt="" style="object-position:50% 45%">
+      <img src="assets/img/camp-sunset.webp" alt="" style="object-position:50% 55%">
+      <img src="assets/img/waterfall.webp" alt="" style="object-position:50% 40%">
+    </div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="hero-promo" data-i18n="hero_promo">Promo akhir tahun untuk semua trip</p>
+        <h1><small>Welcome to</small>Lombok Extreme <em>Adventure</em></h1>
+        <p class="hero-lede" data-i18n="hero_lede">Trip extreme terlengkap di Lombok, Nusa Tenggara Barat.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#trip"><span data-i18n="hero_cta1">Lihat Semua Trip</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#booking" data-i18n="hero_cta2">Booking Sekarang</a>
+        </div>
+        <div class="hero-notes">
+          <div data-i18n="hero_n1"><b>Mulai IDR 180K</b>Harga promo tamu domestik. Tamu internasional dapat bonus makan dan souvenir kopi.</div>
+          <div data-i18n="hero_n2"><b>Sendiri juga bisa</b>Booking tanpa minimal orang, untuk tamu domestik maupun internasional.</div>
+          <div data-i18n="hero_n3"><b>Bisa dijemput</b>Antar-jemput dari Lombok Timur, Lombok Tengah, Narmada, dan Mataram.</div>
+        </div>
+      </div>
+      <figure class="hero-frame">
+        <img class="on" src="assets/img/canyon-wave2-sm.webp" alt="" data-i18n-alt="alt_h1">
+        <img src="assets/img/swing-red2-sm.webp" alt="" data-i18n-alt="alt_h2">
+        <img src="assets/img/atv-tandem-sm.webp" alt="" data-i18n-alt="alt_h3">
+        <img src="assets/img/camp-tent-sm.webp" alt="" data-i18n-alt="alt_h4">
+        <img src="assets/img/waterfall-sm.webp" alt="" data-i18n-alt="alt_h5">
+        <figcaption aria-live="polite"><b id="hero-cap">Canyoneering</b><span id="hero-price">IDR 180K / orang</span></figcaption>
+      </figure>
+      <ol class="hero-index" aria-label="Slide">
+        <li><button type="button" aria-current="true" data-i="0" aria-label="Canyoneering">01</button></li>
+        <li><button type="button" aria-current="false" data-i="1" aria-label="Rope Swing">02</button></li>
+        <li><button type="button" aria-current="false" data-i="2" aria-label="ATV Adventure">03</button></li>
+        <li><button type="button" aria-current="false" data-i="3" aria-label="Forest Camping">04</button></li>
+        <li><button type="button" aria-current="false" data-i="4" aria-label="Air Terjun Jeruk Manis">05</button></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- STOREFRONT -->
+  <section id="trip" class="light" aria-labelledby="trip-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-i18n="trip_eye">Pilih tripmu</p>
+          <h2 id="trip-title" data-i18n="trip_h">Semua Trip</h2>
+        </div>
+        <p data-i18n="trip_p">Setiap trip dijual terpisah. Pilih satu atau gabungkan beberapa sekaligus, lalu booking lewat WhatsApp. Harga di bawah untuk tamu domestik; harga tamu internasional ada di detail trip.</p>
+      </div>
+      <div class="promo-bar" data-i18n="promo_bar"><b>Promo Akhir Tahun</b><span>Harga promo berlaku untuk semua trip</span></div>
+      <div class="shelf">
+        <article class="trip">
+          <div class="trip-img"><img src="assets/img/canyon-rappel-sm.webp" alt="" data-i18n-alt="alt_c1" loading="lazy" style="object-position:50% 35%"><span class="badge">Promo</span></div>
+          <div class="trip-body">
+            <h3>Canyoneering</h3>
+            <p class="trip-desc" data-i18n="c_canyon">Turun menyusuri tebing air terjun 80 meter dengan tali, dipandu guide profesional.</p>
+            <p class="price"><b>IDR 180K</b><span data-i18n="u_person">/ orang</span></p>
+            <div class="trip-acts"><a class="more" href="#canyoneering"><span data-i18n="more">Lihat detail</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="#booking" data-book="canyon" data-i18n="book">Booking</a></div>
+          </div>
+        </article>
+        <article class="trip">
+          <div class="trip-img"><img src="assets/img/swing-red2-sm.webp" alt="" data-i18n-alt="alt_h2" loading="lazy" style="object-position:50% 45%"><span class="badge">Promo</span></div>
+          <div class="trip-body">
+            <h3>Rope Swing</h3>
+            <p class="trip-desc" data-i18n="c_swing">Berayun dan bergaya di udara tepat di depan tirai air terjun.</p>
+            <p class="price"><b>IDR 250K</b><span data-i18n="u_person">/ orang</span></p>
+            <div class="trip-acts"><a class="more" href="#ropeswing"><span data-i18n="more">Lihat detail</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="#booking" data-book="swing" data-i18n="book">Booking</a></div>
+          </div>
+        </article>
+        <article class="trip">
+          <div class="trip-img"><img src="assets/img/atv-convoy-sm.webp" alt="" data-i18n-alt="alt_a1" loading="lazy" style="object-position:50% 40%"><span class="badge">Promo</span></div>
+          <div class="trip-body">
+            <h3>ATV Adventure</h3>
+            <p class="trip-desc" data-i18n="c_atv">Konvoi ATV menembus jalan hutan dan desa di kaki Rinjani.</p>
+            <p class="price"><b>IDR 250K</b><span data-i18n="u_unit">/ unit · 1 jam</span></p>
+            <div class="trip-acts"><a class="more" href="#atv"><span data-i18n="more">Lihat detail</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="#booking" data-book="atv" data-i18n="book">Booking</a></div>
+          </div>
+        </article>
+        <article class="trip">
+          <div class="trip-img"><img src="assets/img/camp-tent-sm.webp" alt="" data-i18n-alt="alt_h4" loading="lazy" style="object-position:50% 55%"><span class="badge">Promo</span><span class="badge alt r" data-i18n="d2n1">2 hari 1 malam</span></div>
+          <div class="trip-body">
+            <h3>Forest Camping</h3>
+            <p class="trip-desc" data-i18n="c_camp">Menginap di tenda di tengah sejuknya hutan Lombok, lengkap dengan spot sunrise dan sunset.</p>
+            <p class="price"><b>IDR 250K</b><span data-i18n="u_tent">/ tenda</span><small data-i18n="tent2">1 tenda untuk 2 orang</small></p>
+            <div class="trip-acts"><a class="more" href="#camping"><span data-i18n="more">Lihat detail</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="#booking" data-book="camp" data-i18n="book">Booking</a></div>
+          </div>
+        </article>
+        <article class="trip">
+          <div class="trip-img"><img src="assets/img/stay-room-ac-sm.webp" alt="" data-i18n-alt="alt_s1" loading="lazy"></div>
+          <div class="trip-body">
+            <h3 data-i18n="nav_stay">Penginapan</h3>
+            <p class="trip-desc" data-i18n="c_stay">Kamar bernuansa bambu dan kayu, sudah termasuk sarapan. Ada pilihan dengan AC.</p>
+            <p class="price"><b>IDR 250K</b><span data-i18n="u_night">/ malam</span><small data-i18n="stay_from">Mulai dari, kamar tanpa AC hari biasa</small></p>
+            <div class="trip-acts"><a class="more" href="#penginapan"><span data-i18n="more">Lihat detail</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="#booking" data-book="stay" data-i18n="book">Booking</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CANYONEERING -->
+  <section class="product" id="canyoneering" aria-labelledby="p-canyon">
+    <div class="wrap">
+      <div class="pics">
+        <img src="assets/img/canyon-rappel.webp" alt="" data-i18n-alt="alt_c1" loading="lazy" style="object-position:50% 30%">
+        <img src="assets/img/canyon-wave2-sm.webp" alt="" data-i18n-alt="alt_h1" loading="lazy" style="object-position:50% 35%">
+        <img src="assets/img/canyon-hijab-sm.webp" alt="" data-i18n-alt="alt_c3" loading="lazy">
+      </div>
+      <div class="info">
+        <p class="eyebrow" data-i18n="canyon_eye">Trip air terjun</p>
+        <h2 id="p-canyon">Canyoneering</h2>
+        <p data-i18n="canyon_p">Taklukkan tebing dan air terjun setinggi 80 meter di Jeruk Manis. Kamu turun dengan tali sementara air terjun mengguyur dari atas, ditemani guide profesional dan fotografer yang merekam setiap momen.</p>
+        <dl class="pricebox">
+          <div><dt data-i18n="g_dom">Tamu domestik</dt><dd>IDR 180K <span data-i18n="u_person">/ orang</span></dd></div>
+          <div class="intl"><dt data-i18n="g_intl">Tamu internasional</dt><dd>IDR 500K <span data-i18n="u_person">/ orang</span></dd></div>
+          <div><dt data-i18n="min_pax">Minimal peserta</dt><dd>1 <span data-i18n="solo">orang, sendiri bisa</span></dd></div>
+        </dl>
+        <div class="intl-box" data-i18n="intl_box"><b>Khusus tamu internasional</b>Semua yang termasuk di bawah, ditambah makan (Pop Mie 1x) dan souvenir Jerman Coffee. Booking sendiri juga bisa, minimal 1 orang.</div>
+        <div class="lists">
+          <div>
+            <h3 data-i18n="inc">Sudah termasuk</h3>
+            <ul class="ck">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_tngr">Tiket kawasan TNGR</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_ins">Asuransi</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_canyon1">Aktivitas canyoneering 1x</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_wd">Welcome drink</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_photog">Fotografer dengan kamera profesional</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_doc">Dokumentasi foto dan video tanpa batas</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_safety">Alat safety lengkap<small>Helm, pelindung lutut, pelindung siku, sarung tangan</small></span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_guide">Guide profesional dan guide tracking</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_p3k">P3K standar</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-i18n="exc">Belum termasuk</h3>
+            <ul class="ck no">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_outfit_c">Outfit canyoneering<small>Bisa sewa di lokasi</small></span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_drone">Drone dan Insta360</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_pick">Antar-jemput<small><a href="#jemput">Lihat tarif penjemputan</a></small></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="info-acts"><a class="btn" href="#booking" data-book="canyon"><span data-i18n="book_canyon">Booking Canyoneering</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROPE SWING -->
+  <section class="product flip" id="ropeswing" aria-labelledby="p-swing">
+    <div class="wrap">
+      <div class="pics tall">
+        <img src="assets/img/swing-red.webp" alt="" data-i18n-alt="alt_r1" loading="lazy" style="object-position:50% 32%">
+        <img src="assets/img/swing-red2-sm.webp" alt="" data-i18n-alt="alt_h2" loading="lazy" style="object-position:50% 45%">
+        <img src="assets/img/ropeswing-sm.webp" alt="" data-i18n-alt="alt_r3" loading="lazy">
+      </div>
+      <div class="info">
+        <p class="eyebrow" data-i18n="swing_eye">Ayun di udara</p>
+        <h2 id="p-swing">Rope Swing</h2>
+        <p data-i18n="swing_p">Cari pengalaman yang beda dan memacu adrenalin? Kamu dikaitkan ke tali, lalu berayun dan bergaya di udara tepat di depan air terjun. Fotografer kami siap mengabadikan gaya terbaikmu.</p>
+        <dl class="pricebox">
+          <div><dt data-i18n="g_dom">Tamu domestik</dt><dd>IDR 250K <span data-i18n="u_person">/ orang</span></dd></div>
+          <div class="intl"><dt data-i18n="g_intl">Tamu internasional</dt><dd>IDR 500K <span data-i18n="u_person">/ orang</span></dd></div>
+          <div><dt data-i18n="min_pax">Minimal peserta</dt><dd>1 <span data-i18n="solo">orang, sendiri bisa</span></dd></div>
+        </dl>
+        <div class="intl-box" data-i18n="intl_box"><b>Khusus tamu internasional</b>Semua yang termasuk di bawah, ditambah makan (Pop Mie 1x) dan souvenir Jerman Coffee. Booking sendiri juga bisa, minimal 1 orang.</div>
+        <div class="lists">
+          <div>
+            <h3 data-i18n="inc">Sudah termasuk</h3>
+            <ul class="ck">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_tngr">Tiket kawasan TNGR</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_ins">Asuransi</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_swing1">Aktivitas rope swing 1x</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_wd">Welcome drink</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_photog">Fotografer dengan kamera profesional</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_doc">Dokumentasi foto dan video tanpa batas</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_safety">Alat safety lengkap<small>Helm, pelindung lutut, pelindung siku, sarung tangan</small></span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_guide">Guide profesional dan guide tracking</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_p3k">P3K standar</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-i18n="exc">Belum termasuk</h3>
+            <ul class="ck no">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_outfit_s">Outfit rope swing<small>Bisa sewa di lokasi</small></span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_drone">Drone dan Insta360</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_pick">Antar-jemput<small><a href="#jemput">Lihat tarif penjemputan</a></small></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="info-acts"><a class="btn" href="#booking" data-book="swing"><span data-i18n="book_swing">Booking Rope Swing</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATV -->
+  <section class="product" id="atv" aria-labelledby="p-atv">
+    <div class="wrap">
+      <div class="pics">
+        <img src="assets/img/atv-convoy.webp" alt="" data-i18n-alt="alt_a1" loading="lazy" style="object-position:50% 45%">
+        <img src="assets/img/atv-tandem-sm.webp" alt="" data-i18n-alt="alt_h3" loading="lazy">
+        <img src="assets/img/atv-forest-duo-sm.webp" alt="" data-i18n-alt="alt_a3" loading="lazy">
+      </div>
+      <div class="info">
+        <p class="eyebrow" data-i18n="atv_eye">Trip off-road</p>
+        <h2 id="p-atv">ATV Adventure</h2>
+        <p data-i18n="atv_p">Konvoi ATV menyusuri jalan hutan yang rimbun dan jalan desa di kaki Rinjani. Bisa dikendarai sendiri atau berboncengan, cocok untuk pemula maupun yang sudah pernah.</p>
+        <dl class="pricebox">
+          <div><dt data-i18n="g_dom">Tamu domestik</dt><dd>IDR 250K <span>/ unit</span></dd></div>
+          <div class="intl"><dt data-i18n="g_intl">Tamu internasional</dt><dd>IDR 500K <span>/ unit</span></dd></div>
+          <div><dt data-i18n="dur">Durasi</dt><dd>1 <span data-i18n="hour">jam</span></dd></div>
+        </dl>
+        <div class="intl-box" data-i18n="intl_box"><b>Khusus tamu internasional</b>Semua yang termasuk di bawah, ditambah makan (Pop Mie 1x) dan souvenir Jerman Coffee. Booking sendiri juga bisa, minimal 1 orang.</div>
+        <div class="lists">
+          <div>
+            <h3 data-i18n="inc">Sudah termasuk</h3>
+            <ul class="ck">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_atv1">1 unit ATV</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_fuel">Bensin</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_guide2">Guide</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_safety2">Alat safety<small>Helm, pelindung lutut, pelindung siku</small></span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_wd">Welcome drink</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_photog2">Fotografer</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_doc2">Dokumentasi foto dan video</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-i18n="exc">Belum termasuk</h3>
+            <ul class="ck no">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_drone">Drone dan Insta360</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_pick">Antar-jemput<small><a href="#jemput">Lihat tarif penjemputan</a></small></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="info-acts"><a class="btn" href="#booking" data-book="atv"><span data-i18n="book_atv">Booking ATV</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOREST CAMPING -->
+  <section class="product flip" id="camping" aria-labelledby="p-camp">
+    <div class="wrap">
+      <div class="pics">
+        <img src="assets/img/camp-sunset.webp" alt="" data-i18n-alt="alt_k1" loading="lazy" style="object-position:50% 60%">
+        <img src="assets/img/camp-tent-sm.webp" alt="" data-i18n-alt="alt_h4" loading="lazy">
+        <figure class="spot"><img src="assets/img/waterfall-sm.webp" alt="" data-i18n-alt="alt_h5" loading="lazy"><figcaption><b>Air Terjun Jeruk Manis</b><span data-i18n="wf_spot">Spot canyoneering &amp; rope swing</span></figcaption></figure>
+      </div>
+      <div class="info">
+        <p class="eyebrow" data-i18n="d2n1">2 hari 1 malam</p>
+        <h2 id="p-camp">Forest Camping</h2>
+        <p data-i18n="camp_p">Mau healing seru di tengah sejuknya hutan Lombok? Menginap di tenda selama 2 hari 1 malam, mampir ke Air Terjun Jeruk Manis dan Monkey Forest, lalu tunggu sunrise dan sunset di spot terbaiknya.</p>
+        <dl class="pricebox">
+          <div><dt data-i18n="g_dom">Tamu domestik</dt><dd>IDR 250K <span data-i18n="u_tent">/ tenda</span></dd><span class="promo" data-i18n="tent2">1 tenda untuk 2 orang</span></div>
+          <div class="intl"><dt data-i18n="g_intl">Tamu internasional</dt><dd>IDR 400K <span data-i18n="u_tent">/ tenda</span></dd><span class="promo" data-i18n="tent2">1 tenda untuk 2 orang</span></div>
+        </dl>
+        <div class="lists">
+          <div>
+            <h3 data-i18n="inc">Sudah termasuk</h3>
+            <ul class="ck">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_tngr">Tiket kawasan TNGR</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_access">Akses wisata<small>Air Terjun Jeruk Manis, Monkey Forest, spot sunrise dan sunset</small></span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_ins">Asuransi</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_tent">Tenda kapasitas 2 orang</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_mat">Matras dan bantal</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_wd2">Welcome drink (kopi atau teh)</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_p3k">P3K standar</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_room">Ruang ganti</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-i18n="exc">Belum termasuk</h3>
+            <ul class="ck no">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_cook">Alat masak (nesting)</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_chair">Kursi dan meja estetik</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_lamp">Headlamp</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_meal">Makan<small>Bisa pesan menu makan di lokasi</small></span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="x_doc">Dokumentasi</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="note" data-i18n="camp_note">Ingin tambah hari atau ada request lain? Tulis di catatan booking atau chat admin.</p>
+        <div class="info-acts"><a class="btn" href="#booking" data-book="camp"><span data-i18n="book_camp">Booking Forest Camping</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENGINAPAN -->
+  <section class="product" id="penginapan" aria-labelledby="p-stay">
+    <div class="wrap">
+      <div class="pics">
+        <img src="assets/img/stay-sunset.webp" alt="" data-i18n-alt="alt_s0" loading="lazy">
+        <img src="assets/img/stay-room-ac-sm.webp" alt="" data-i18n-alt="alt_s1" loading="lazy">
+        <img src="assets/img/stay-room-sm.webp" alt="" data-i18n-alt="alt_s2" loading="lazy">
+        <img src="assets/img/stay-porch-sm.webp" alt="" data-i18n-alt="alt_s3" loading="lazy">
+        <img src="assets/img/stay-shower-sm.webp" alt="" data-i18n-alt="alt_s4" loading="lazy">
+      </div>
+      <div class="info">
+        <p class="eyebrow" data-i18n="stay_eye">Menginap dekat lokasi trip</p>
+        <h2 id="p-stay" data-i18n="nav_stay">Penginapan</h2>
+        <p data-i18n="stay_p">Kamar bernuansa anyaman bambu dan lantai kayu, dikelilingi sawah dan pohon kelapa dengan pemandangan Gunung Rinjani. Tersedia kamar dengan AC dan tanpa AC.</p>
+        <div class="tbl">
+          <table class="rates">
+            <caption class="sr" data-i18n="rate_cap">Harga kamar per malam</caption>
+            <thead><tr><th scope="col" data-i18n="rt_type">Tipe kamar</th><th scope="col" data-i18n="rt_wd">Hari biasa<br>Senin–Jumat</th><th scope="col" data-i18n="rt_we">Malam Minggu, malam Senin<br>&amp; libur nasional</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="room_ac">Dengan AC</th><td class="num">IDR 350K</td><td class="num">IDR 400K</td></tr>
+              <tr><th scope="row" data-i18n="room_noac">Tanpa AC</th><td class="num">IDR 250K</td><td class="num">IDR 300K</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" data-i18n="rate_note">Harga per kamar per malam. Tarif akhir pekan berlaku untuk malam Minggu (Sabtu) dan malam Senin (Minggu).</p>
+        <div class="lists">
+          <div>
+            <h3 data-i18n="stay_inc">Setiap kamar sudah termasuk</h3>
+            <ul class="ck">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="s_bf">Sarapan</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="s_water">Air mineral</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="i_wd">Welcome drink</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="s_snack">Welcome snack</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-i18n="s_time">Waktu</h3>
+            <div class="facts2">
+              <span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Check-in 13:00</span>
+              <span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Check-out 11:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="policy" data-i18n="policy">
+          <b>Kebijakan penginapan</b>
+          <p>Kami tidak menyediakan sewa kamar per jam.</p>
+          <p>Sebagai penginapan yang ramah keluarga, kami hanya menerima pasangan suami istri yang sah untuk menginap dalam satu kamar.</p>
+          <p>Semua tamu tetap kami sambut untuk berkunjung dan menikmati hidangan di restoran. Terima kasih atas pengertiannya.</p>
+        </div>
+        <div class="info-acts"><a class="btn" href="#booking" data-book="stay"><span data-i18n="book_stay">Booking Kamar</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PICKUP + RULES -->
+  <section class="band light" id="jemput" aria-labelledby="j-title">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow" data-i18n="pk_eye">Bisa dijemput langsung</p>
+        <h2 class="h-sm" id="j-title" data-i18n="pk_h">Tarif Penjemputan</h2>
+        <p class="note" style="margin-bottom:18px" data-i18n="pk_p">Tidak perlu repot mikirin kendaraan. Sudah termasuk transportasi pulang-pergi, driver, dan BBM. Tarif terpisah dari harga paket trip.</p>
+        <div class="tbl">
+          <table class="rates">
+            <caption class="sr" data-i18n="pk_cap">Tarif penjemputan per orang</caption>
+            <thead><tr><th scope="col" data-i18n="pk_c1">Area &amp; titik jemput</th><th scope="col" data-i18n="pk_c2">Mulai dari</th><th scope="col" data-i18n="pk_c3">Min. orang</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Lombok Timur<br><span class="note">PTC Selong</span></th><td class="num">IDR 125K</td><td>2</td></tr>
+              <tr><th scope="row">Lombok Tengah<br><span class="note" data-i18n="airport">Bandara Internasional Lombok</span></th><td class="num">IDR 175K</td><td>3</td></tr>
+              <tr><th scope="row">Lombok Barat<br><span class="note">Pasar Narmada</span></th><td class="num">IDR 225K</td><td>3</td></tr>
+              <tr><th scope="row">Mataram / Lombok Barat<br><span class="note">Tugu Mataram Metro</span></th><td class="num">IDR 250K</td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:10px" data-i18n="pk_note">Harga per orang. Minimal jumlah orang agar mobil jalan.</p>
+      </div>
+      <div>
+        <p class="eyebrow" data-i18n="how_eye">Sebelum berangkat</p>
+        <h2 class="h-sm" data-i18n="how_h">Cara Booking</h2>
+        <ol class="steps">
+          <li><div data-i18n="st1"><b>Bayar DP 50%</b><span>Transfer DP sebesar 50% dari harga trip untuk mengunci slot.</span></div></li>
+          <li><div data-i18n="st2"><b>Kirim bukti transfer</b><span>Segera kirim bukti pembayaran ke WhatsApp admin.</span></div></li>
+          <li><div data-i18n="st3"><b>Isi formulir pendaftaran</b><span>Setiap peserta mengisi formulir sesuai kartu identitas asli.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section aria-labelledby="g-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow" data-i18n="g_eye">Momen peserta</p><h2 id="g-title" data-i18n="g_h">Galeri</h2></div>
+        <div class="g-ctrl">
+          <button type="button" id="g-prev" aria-label="Previous" data-i18n-aria="prev"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+          <button type="button" id="g-next" aria-label="Next" data-i18n-aria="next"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="gallery-track" id="g-track" tabindex="0" aria-label="Galeri" data-i18n-aria="g_h">
+        <figure><img src="assets/img/canyon-wave2-sm.webp" alt="" data-i18n-alt="alt_h1" loading="lazy"><figcaption>Canyoneering</figcaption></figure>
+        <figure><img src="assets/img/canyon-inverted-sm.webp" alt="" data-i18n-alt="alt_r3" loading="lazy"><figcaption>Rope swing</figcaption></figure>
+        <figure><img src="assets/img/canyon-friends-sm.webp" alt="" data-i18n-alt="alt_c3" loading="lazy"><figcaption data-i18n="gc3">Canyoneering bareng teman</figcaption></figure>
+        <figure><img src="assets/img/canyon-wave-sm.webp" alt="" data-i18n-alt="alt_g4" loading="lazy"><figcaption data-i18n="gc4">Kolam bawah air terjun</figcaption></figure>
+        <figure><img src="assets/img/atv-forest-duo-sm.webp" alt="" data-i18n-alt="alt_a3" loading="lazy"><figcaption>ATV Adventure</figcaption></figure>
+        <figure><img src="assets/img/canyon-pose-sm.webp" alt="" data-i18n-alt="alt_g4" loading="lazy"><figcaption data-i18n="gc6">Gaya bebas di kolam</figcaption></figure>
+        <figure><img src="assets/img/atv-ricefield-sm.webp" alt="" data-i18n-alt="alt_g7" loading="lazy"><figcaption data-i18n="gc7">ATV di jalan sawah</figcaption></figure>
+        <figure><img src="assets/img/waterfall-sm.webp" alt="" data-i18n-alt="alt_h5" loading="lazy"><figcaption>Air Terjun Jeruk Manis</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEETING POINT + BOOKING -->
+  <section class="book light" id="booking" aria-labelledby="b-title">
+    <div class="wrap">
+      <div class="loc">
+        <p class="eyebrow">Meeting point &amp; booking</p>
+        <h2 id="b-title" data-i18n="b_h">Ketemu di Jeruk Manis</h2>
+        <figure class="spot spot-lg"><img src="assets/img/waterfall.webp" alt="" data-i18n-alt="alt_h5" loading="lazy" style="object-position:50% 40%"><figcaption><b>Air Terjun Jeruk Manis</b><span data-i18n="wf_spot2">Tempat main canyoneering &amp; rope swing</span></figcaption></figure>
+        <address data-i18n="b_addr"><strong>Meeting point Lombok Extreme Adventure</strong>Titik kumpul semua trip: canyoneering, rope swing, ATV, dan camping. Desa Jeruk Manis, Lombok Timur, Nusa Tenggara Barat.</address>
+        <a class="btn btn-ghost" href="https://maps.app.goo.gl/Do55ckSHd5r1i2n2A" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="b_maps">Buka lokasi di Google Maps</span></a>
+        <div class="wa-big"><span data-i18n="b_wa">Reservasi &amp; info lengkap via WhatsApp</span><b>0853-3840-2661</b></div>
+        <a class="btn wa-link" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="b_chat">Chat Admin</span></a>
+        <div class="socials">
+          <a href="https://www.instagram.com/lombokextremeadventure" target="_blank" rel="noopener"><span class="logo ig"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span><span class="sr">Instagram </span>@lombokextremeadventure</span></a>
+          <a href="https://www.tiktok.com/@lombokextremeadventure" target="_blank" rel="noopener"><span class="logo tt"><svg aria-hidden="true"><use href="#i-tt"/></svg></span><span><span class="sr">TikTok </span>@lombokextremeadventure</span></a>
+        </div>
+      </div>
+
+      <form id="book-form" novalidate>
+        <fieldset class="seg">
+          <legend data-i18n="f_guest">Jenis tamu</legend>
+          <label><input type="radio" id="g-dom" name="guest" value="dom" checked><span data-i18n="g_dom">Tamu domestik</span></label>
+          <label><input type="radio" id="g-intl" name="guest" value="intl"><span data-i18n="g_intl">Tamu internasional</span></label>
+        </fieldset>
+        <fieldset class="chips">
+          <legend data-i18n="f_trips">Pilih trip (boleh lebih dari satu)</legend>
+          <label><input type="checkbox" id="p-canyon-c" name="prod" value="canyon"><span>Canyoneering <em data-p="canyon"></em></span></label>
+          <label><input type="checkbox" id="p-swing-c" name="prod" value="swing"><span>Rope Swing <em data-p="swing"></em></span></label>
+          <label><input type="checkbox" id="p-atv-c" name="prod" value="atv"><span>ATV Adventure <em data-p="atv"></em></span></label>
+          <label><input type="checkbox" id="p-camp-c" name="prod" value="camp"><span>Forest Camping <em data-p="camp"></em></span></label>
+          <label><input type="checkbox" id="p-stay-c" name="prod" value="stay"><span data-i18n="nav_stay">Penginapan</span></label>
+        </fieldset>
+        <label for="f-name"><span data-i18n="f_name">Nama</span><input id="f-name" name="fullname" autocomplete="name" placeholder="Nama sesuai kartu identitas" data-i18n-ph="f_name_ph"></label>
+        <div class="row">
+          <label for="f-date"><span data-i18n="f_date">Tanggal trip / check-in</span><input id="f-date" name="date" type="date"></label>
+          <label for="f-pax"><span data-i18n="f_pax">Jumlah orang</span><input id="f-pax" name="pax" type="number" min="1" max="50" value="2"></label>
+        </div>
+        <div class="stay-fields" id="atv-fields" hidden>
+          <label for="f-units"><span data-i18n="f_units">Jumlah unit ATV (1 jam per unit)</span><input id="f-units" name="units" type="number" min="1" max="30" value="1"></label>
+        </div>
+        <div class="stay-fields" id="stay-fields" hidden>
+          <div class="row">
+            <label for="f-room"><span data-i18n="rt_type">Tipe kamar</span><select id="f-room" name="room"><option value="Dengan AC" data-i18n="room_ac">Dengan AC</option><option value="Tanpa AC" data-i18n="room_noac">Tanpa AC</option></select></label>
+            <label for="f-nights"><span data-i18n="f_nights">Jumlah malam</span><input id="f-nights" name="nights" type="number" min="1" max="30" value="1"></label>
+          </div>
+          <label for="f-rooms"><span data-i18n="f_rooms">Jumlah kamar</span><input id="f-rooms" name="rooms" type="number" min="1" max="20" value="1"></label>
+        </div>
+        <label for="f-pick"><span data-i18n="f_pick">Penjemputan</span>
+          <select id="f-pick" name="pick">
+            <option value="none" data-i18n="pk_none">Tidak perlu, datang sendiri ke meeting point</option>
+            <option value="lotim" data-i18n="pk_o1">Lombok Timur, PTC Selong (mulai 125K/org, min. 2)</option>
+            <option value="loteng" data-i18n="pk_o2">Lombok Tengah, Bandara Internasional Lombok (mulai 175K/org, min. 3)</option>
+            <option value="narmada" data-i18n="pk_o3">Lombok Barat, Pasar Narmada (mulai 225K/org, min. 3)</option>
+            <option value="mataram" data-i18n="pk_o4">Mataram, Tugu Mataram Metro (mulai 250K/org, min. 3)</option>
+          </select>
+        </label>
+        <label for="f-note"><span data-i18n="f_note">Catatan (opsional)</span><textarea id="f-note" name="note" placeholder="Contoh: mau sewa outfit di lokasi, tambah 1 hari camping" data-i18n-ph="f_note_ph"></textarea></label>
+
+        <div class="est" id="est" aria-live="polite"></div>
+        <p class="form-err" id="f-err" role="alert"></p>
+        <button class="btn" type="submit"><span data-i18n="f_send">Kirim via WhatsApp</span> <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></button>
+        <div class="form-out" id="f-out" hidden>
+          <b data-i18n="f_ready">Pesan booking kamu siap:</b>
+          <pre id="f-msg"></pre>
+          <div class="acts">
+            <a class="btn" id="f-wa" href="#" target="_blank" rel="noopener" data-i18n="f_open">Buka WhatsApp</a>
+            <button class="btn btn-ghost" type="button" id="f-copy" data-i18n="f_copy">Salin pesan</button>
+          </div>
+          <p class="note" data-i18n="f_fallback">Kalau WhatsApp tidak terbuka, salin pesan di atas lalu kirim ke 0853-3840-2661.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/img/logo-192.png" alt="" width="44" height="44"><span>Lombok Extreme Adventure</span></a>
+    <p><span data-i18n="ft_list">Canyoneering · Rope Swing · ATV · Forest Camping · Penginapan</span><br>Desa Jeruk Manis, Lombok Timur, NTB · WhatsApp 0853-3840-2661</p>
+    <span class="foot-social"><a href="https://www.instagram.com/lombokextremeadventure" target="_blank" rel="noopener" aria-label="Instagram @lombokextremeadventure" class="logo ig" style="color:#fff"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a href="https://www.tiktok.com/@lombokextremeadventure" target="_blank" rel="noopener" aria-label="TikTok @lombokextremeadventure" class="logo tt" style="color:#fff;border:1px solid #3a3833"><svg aria-hidden="true"><use href="#i-tt"/></svg></a></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const WA_NUMBER = "6285338402661";
+
+  /* ---------- translations (English); Indonesian lives in the HTML ---------- */
+  const EN = {
+    nav_all: "All Trips", nav_stay: "Stay", nav_book: "Book Now", lang_label: "Choose language",
+    hero_promo: "Year-end promo on every trip",
+    hero_lede: "The most complete extreme trips in Lombok, West Nusa Tenggara.",
+    hero_cta1: "Explore Trips", hero_cta2: "Book Now",
+    hero_n1: "<b>From IDR 180K</b>Domestic promo price. International guests get a free meal and a coffee souvenir.",
+    hero_n2: "<b>Solo friendly</b>No minimum group size, for domestic and international guests.",
+    hero_n3: "<b>Pick-up service</b>Transfers from East Lombok, Central Lombok, Narmada, and Mataram.",
+    trip_eye: "Choose your adventure", trip_h: "All Trips",
+    trip_p: "Every trip is sold separately. Pick one or combine several, then book through WhatsApp. Prices below are for domestic guests; international prices are on each trip page.",
+    promo_bar: "<b>Year-End Promo</b><span>Promo prices apply to every trip</span>",
+    c_canyon: "Rappel down an 80-metre waterfall cliff, led by a professional guide.",
+    c_swing: "Swing and strike a pose in mid-air, right in front of the waterfall.",
+    c_atv: "An ATV convoy through jungle roads and villages at the foot of Rinjani.",
+    c_camp: "Sleep in a tent in the cool Lombok forest, with sunrise and sunset spots.",
+    c_stay: "Bamboo and timber rooms with breakfast included. Air-conditioned rooms available.",
+    u_person: "/ person", u_unit: "/ unit · 1 hour", u_tent: "/ tent", u_night: "/ night",
+    tent2: "1 tent for 2 people", stay_from: "From, non-AC room on weekdays", d2n1: "2 days 1 night",
+    more: "Details", book: "Book",
+    canyon_eye: "Waterfall descent",
+    canyon_p: "Conquer an 80-metre cliff and waterfall in Jeruk Manis. You descend on a rope while the waterfall pours down on you, with a professional guide and a photographer capturing every moment.",
+    g_dom: "Domestic guest", g_intl: "International guest", min_pax: "Minimum group", solo: "person, solo welcome",
+    intl_box: "<b>For international guests</b>Everything included below, plus a meal (Pop Mie 1x) and a Jerman Coffee souvenir. Solo bookings welcome, minimum 1 person.",
+    inc: "Included", exc: "Not included",
+    i_tngr: "Rinjani National Park (TNGR) entry ticket", i_ins: "Insurance", i_canyon1: "1x canyoneering session",
+    i_wd: "Welcome drink", i_photog: "Photographer with a professional camera", i_doc: "Unlimited photo and video documentation",
+    i_safety: "Full safety gear<small>Helmet, knee pads, elbow pads, gloves</small>", i_guide: "Professional guide and trekking guide",
+    i_p3k: "Standard first aid kit",
+    x_outfit_c: "Canyoneering outfit<small>Available to rent on site</small>", x_drone: "Drone and Insta360",
+    x_pick: 'Pick-up<small><a href="#jemput">See pick-up rates</a></small>',
+    book_canyon: "Book Canyoneering",
+    swing_eye: "Swing in the air",
+    swing_p: "Looking for something different that gets your adrenaline going? You clip onto the rope, then swing and pose in mid-air right in front of the waterfall. Our photographer is ready to capture your best move.",
+    i_swing1: "1x rope swing session", x_outfit_s: "Rope swing outfit<small>Available to rent on site</small>", book_swing: "Book Rope Swing",
+    atv_eye: "Off-road ride",
+    atv_p: "Ride an ATV convoy along lush jungle tracks and village roads at the foot of Rinjani. Drive solo or ride as a passenger, great for first-timers and experienced riders alike.",
+    dur: "Duration", hour: "hour",
+    i_atv1: "1 ATV unit", i_fuel: "Fuel", i_guide2: "Guide", i_safety2: "Safety gear<small>Helmet, knee pads, elbow pads</small>",
+    i_photog2: "Photographer", i_doc2: "Photo and video documentation", book_atv: "Book ATV",
+    camp_p: "Need a fun escape in the cool Lombok forest? Spend 2 days 1 night in a tent, visit Jeruk Manis Waterfall and the Monkey Forest, and catch sunrise and sunset from the best spots.",
+    i_access: "Site access<small>Jeruk Manis Waterfall, Monkey Forest, sunrise and sunset spots</small>",
+    i_tent: "Tent for 2 people", i_mat: "Sleeping mat and pillow", i_wd2: "Welcome drink (coffee or tea)", i_room: "Changing room",
+    x_cook: "Cooking set (nesting)", x_chair: "Decorative chairs and table", x_lamp: "Headlamp",
+    x_meal: "Meals<small>Food menu available to order on site</small>", x_doc: "Documentation",
+    camp_note: "Want to stay longer or have another request? Add it to your booking notes or chat with our admin.",
+    book_camp: "Book Forest Camping", wf_spot: "Canyoneering &amp; rope swing spot",
+    stay_eye: "Stay near the trail",
+    stay_p: "Rooms with woven bamboo walls and timber floors, surrounded by rice fields and coconut palms with views of Mount Rinjani. Rooms with and without air conditioning.",
+    rate_cap: "Room rates per night", rt_type: "Room type", rt_wd: "Weekdays<br>Monday–Friday",
+    rt_we: "Saturday &amp; Sunday nights<br>&amp; public holidays", room_ac: "Air-conditioned", room_noac: "Non-AC",
+    rate_note: "Prices per room per night. Weekend rates apply to Saturday and Sunday nights.",
+    stay_inc: "Every room includes", s_bf: "Breakfast", s_water: "Mineral water", s_snack: "Welcome snack", s_time: "Times",
+    policy: "<b>House rules</b><p>We do not offer hourly room rentals.</p><p>As a family-friendly guesthouse, only legally married couples may share a room.</p><p>All guests are welcome to visit and enjoy a meal at our restaurant. Thank you for understanding.</p>",
+    book_stay: "Book a Room",
+    pk_eye: "Pick-up service", pk_h: "Pick-up Rates",
+    pk_p: "No need to worry about transport. Round-trip transfer, driver, and fuel are included. Rates are separate from the trip price.",
+    pk_cap: "Pick-up rates per person", pk_c1: "Area &amp; pick-up point", pk_c2: "From", pk_c3: "Min. people",
+    airport: "Lombok International Airport", pk_note: "Prices per person. Minimum group size for the car to depart.",
+    how_eye: "Before you go", how_h: "How to Book",
+    st1: "<b>Pay a 50% deposit</b><span>Transfer 50% of the trip price to lock in your slot.</span>",
+    st2: "<b>Send the transfer receipt</b><span>Send your payment proof to our WhatsApp admin right away.</span>",
+    st3: "<b>Fill in the registration form</b><span>Every guest fills in the form using their original ID.</span>",
+    g_eye: "Guest moments", g_h: "Gallery", prev: "Previous photo", next: "Next photo",
+    gc3: "Canyoneering with friends", gc4: "The pool below the waterfall", gc6: "Striking a pose in the pool", gc7: "ATV through the rice fields",
+    b_h: "Meet Us in Jeruk Manis", wf_spot2: "Where canyoneering &amp; rope swing happen",
+    b_addr: "<strong>Lombok Extreme Adventure meeting point</strong>Meeting point for every trip: canyoneering, rope swing, ATV, and camping. Jeruk Manis Village, East Lombok, West Nusa Tenggara.",
+    b_maps: "Open in Google Maps", b_wa: "Reservations &amp; info via WhatsApp", b_chat: "Chat with Admin",
+    f_guest: "Guest type", f_trips: "Choose trips (pick one or more)", f_name: "Name", f_name_ph: "Name as shown on your ID",
+    f_date: "Trip / check-in date", f_pax: "Number of people", f_units: "Number of ATV units (1 hour each)",
+    f_nights: "Nights", f_rooms: "Rooms", f_pick: "Pick-up",
+    pk_none: "Not needed, I'll come to the meeting point", pk_o1: "East Lombok, PTC Selong (from 125K/person, min. 2)",
+    pk_o2: "Central Lombok, Lombok International Airport (from 175K/person, min. 3)", pk_o3: "West Lombok, Pasar Narmada (from 225K/person, min. 3)",
+    pk_o4: "Mataram, Tugu Mataram Metro (from 250K/person, min. 3)",
+    f_note: "Notes (optional)", f_note_ph: "e.g. I'd like to rent an outfit on site, add one more camping night",
+    f_send: "Send via WhatsApp", f_ready: "Your booking message is ready:", f_open: "Open WhatsApp", f_copy: "Copy message",
+    f_fallback: "If WhatsApp doesn't open, copy the message above and send it to +62 853-3840-2661.",
+    ft_list: "Canyoneering · Rope Swing · ATV · Forest Camping · Stay",
+    alt_h1: "Guest waving while rappelling down a waterfall cliff", alt_h2: "Rope swing guest hanging upside down in front of the waterfall",
+    alt_h3: "Two guests waving from an ATV", alt_h4: "Red tent in a meadow at dusk", alt_h5: "Jeruk Manis Waterfall between green cliffs",
+    alt_c1: "Canyoneering guest posing mid-descent on a waterfall cliff", alt_c3: "Two guests posing in front of the waterfall",
+    alt_r1: "Rope swing guest arching in mid-air in front of the waterfall", alt_r3: "Rope swing guest upside down with arms spread",
+    alt_a1: "ATV convoy on a jungle road", alt_a3: "Two guests posing with an ATV in the forest",
+    alt_k1: "Two orange tents under a large tree at sunset", alt_s0: "Turquoise guesthouse at sunset with mountains behind",
+    alt_s1: "Air-conditioned room with a large bed and woven bamboo walls", alt_s2: "Non-AC room with timber floor and wardrobe",
+    alt_s3: "Room porch with wooden railing", alt_s4: "Timber-walled bathroom with shower",
+    alt_g4: "Guest in the pool below the waterfall", alt_g7: "ATV on a rice-field road"
+  };
+  const ID_ALT = {
+    alt_h1: "Peserta canyoneering melambai saat menuruni tebing air terjun", alt_h2: "Peserta rope swing bergantung terbalik di depan air terjun",
+    alt_h3: "Dua peserta melambai di atas ATV", alt_h4: "Tenda merah di padang rumput saat senja", alt_h5: "Air Terjun Jeruk Manis di antara tebing hijau",
+    alt_c1: "Peserta canyoneering bergaya saat menuruni tebing air terjun", alt_c3: "Dua peserta berpose di depan air terjun",
+    alt_r1: "Peserta rope swing bergaya kayang di udara depan air terjun", alt_r3: "Peserta rope swing terbalik merentangkan tangan",
+    alt_a1: "Rombongan ATV di jalan hutan", alt_a3: "Dua peserta berpose dengan ATV di hutan",
+    alt_k1: "Dua tenda oranye di bawah pohon besar saat sunset", alt_s0: "Penginapan berdinding toska saat matahari terbenam dengan latar gunung",
+    alt_s1: "Kamar ber-AC dengan kasur besar dan dinding anyaman bambu", alt_s2: "Kamar tanpa AC dengan lantai kayu dan lemari",
+    alt_s3: "Teras kamar dengan pagar kayu", alt_s4: "Kamar mandi berdinding kayu dengan shower",
+    alt_g4: "Peserta di kolam bawah air terjun", alt_g7: "ATV di jalan sawah",
+    prev: "Foto sebelumnya", next: "Foto berikutnya", g_h: "Galeri"
+  };
+  // strings used by the script
+  const S = {
+    id: {
+      caps: [["Canyoneering", "IDR 180K / orang"], ["Rope Swing", "IDR 250K / orang"], ["ATV Adventure", "IDR 250K / unit"], ["Forest Camping", "IDR 250K / tenda"], ["Air Terjun Jeruk Manis", "Spot canyoneering & rope swing"]],
+      unit: k => ({ orang: "orang", unit: "unit", tenda: "tenda" })[k], stay: "Penginapan", camp: "Forest Camping 2H1M", atv: "ATV Adventure 1 jam",
+      pick: { lotim: "Lombok Timur (PTC Selong)", loteng: "Lombok Tengah (Bandara Internasional Lombok)", narmada: "Lombok Barat (Pasar Narmada)", mataram: "Mataram (Tugu Mataram Metro)" },
+      room: { "Dengan AC": "Dengan AC", "Tanpa AC": "Tanpa AC" },
+      pickRow: (n, q) => `Jemput ${n} × ${q} orang (mulai dari)`,
+      roomRow: (t, r, n, w) => `Kamar ${t} × ${r}, ${n} malam${w ? ` (${w} malam akhir pekan)` : ""}`,
+      empty: "Pilih trip untuk melihat estimasi harga.", total: "Estimasi total", dp: "DP 50% untuk kunci slot",
+      needDate: "Pilih tanggal check-in untuk menghitung harga kamar.", holiday: "Tarif kamar saat libur nasional dikonfirmasi admin.",
+      intlNote: "Tamu internasional: canyoneering, rope swing, dan ATV sudah termasuk makan (Pop Mie 1x) dan souvenir Jerman Coffee.",
+      minPick: (n, m) => `Penjemputan ${n} butuh minimal ${m} orang.`,
+      eTrip: "Pilih minimal satu trip.", eName: "Isi nama kamu dulu.", eDate: "Pilih tanggal trip atau check-in.",
+      ePast: "Tanggal sudah lewat, pilih hari ini atau setelahnya.", ePax: "Jumlah orang antara 1 sampai 50.",
+      copied: "Tersalin", selected: "Teks terpilih, tekan Ctrl+C", copy: "Salin pesan",
+      chat: "Halo Lombok Extreme Adventure, saya mau tanya info trip.",
+      msg: d => {
+        const L = ["Halo Lombok Extreme Adventure, saya mau booking.", "", `Nama: ${d.name}`, `Jenis tamu: ${d.intl ? "Internasional" : "Domestik"}`, `Trip: ${d.trips}`, `Tanggal: ${d.date}`, `Jumlah orang: ${d.pax}`];
+        if (d.units) L.push(`Unit ATV: ${d.units}`);
+        if (d.tents) L.push(`Tenda Forest Camping: ${d.tents} (kapasitas 2 orang)`);
+        if (d.room) L.push(`Kamar: ${d.room}, ${d.rooms} kamar, ${d.nights} malam`);
+        L.push(`Penjemputan: ${d.pick || "Tidak, datang sendiri ke meeting point"}`);
+        if (d.note) L.push(`Catatan: ${d.note}`);
+        L.push("", "Mohon info total harga dan rekening untuk DP 50%. Terima kasih.");
+        return L.join("\n");
+      },
+      locale: "id-ID"
+    },
+    en: {
+      caps: [["Canyoneering", "IDR 180K / person"], ["Rope Swing", "IDR 250K / person"], ["ATV Adventure", "IDR 250K / unit"], ["Forest Camping", "IDR 250K / tent"], ["Jeruk Manis Waterfall", "Canyoneering & rope swing spot"]],
+      unit: (k, q) => k === "orang" && q !== 1 ? "people" : ({ orang: "person", unit: "unit", tenda: "tent" })[k] + (q === 1 ? "" : (k === "orang" ? "" : "s")), stay: "Stay", camp: "Forest Camping 2D1N", atv: "ATV Adventure 1 hour",
+      pick: { lotim: "East Lombok (PTC Selong)", loteng: "Central Lombok (Lombok International Airport)", narmada: "West Lombok (Pasar Narmada)", mataram: "Mataram (Tugu Mataram Metro)" },
+      room: { "Dengan AC": "Air-conditioned", "Tanpa AC": "Non-AC" },
+      pickRow: (n, q) => `Pick-up ${n} × ${q} people (from)`,
+      roomRow: (t, r, n, w) => `${t} room × ${r}, ${n} night${n > 1 ? "s" : ""}${w ? ` (${w} weekend night${w > 1 ? "s" : ""})` : ""}`,
+      empty: "Choose a trip to see the estimated price.", total: "Estimated total", dp: "50% deposit to lock your slot",
+      needDate: "Choose a check-in date to calculate the room price.", holiday: "Public holiday room rates are confirmed by our admin.",
+      intlNote: "International guests: canyoneering, rope swing, and ATV include a meal (Pop Mie 1x) and a Jerman Coffee souvenir.",
+      minPick: (n, m) => `Pick-up from ${n} needs at least ${m} people.`,
+      eTrip: "Choose at least one trip.", eName: "Please enter your name.", eDate: "Choose your trip or check-in date.",
+      ePast: "That date has passed. Choose today or a later date.", ePax: "Number of people must be between 1 and 50.",
+      copied: "Copied", selected: "Text selected, press Ctrl+C", copy: "Copy message",
+      chat: "Hi Lombok Extreme Adventure, I'd like to ask about your trips.",
+      msg: d => {
+        const L = ["Hi Lombok Extreme Adventure, I'd like to make a booking.", "", `Name: ${d.name}`, `Guest type: ${d.intl ? "International" : "Domestic"}`, `Trips: ${d.trips}`, `Date: ${d.date}`, `Number of people: ${d.pax}`];
+        if (d.units) L.push(`ATV units: ${d.units}`);
+        if (d.tents) L.push(`Forest Camping tents: ${d.tents} (2 people per tent)`);
+        if (d.room) L.push(`Room: ${d.room}, ${d.rooms} room(s), ${d.nights} night(s)`);
+        L.push(`Pick-up: ${d.pick || "No, I'll come to the meeting point"}`);
+        if (d.note) L.push(`Notes: ${d.note}`);
+        L.push("", "Please send the total price and bank details for the 50% deposit. Thank you.");
+        return L.join("\n");
+      },
+      locale: "en-GB"
+    }
+  };
+
+  /* ---------- language switching ---------- */
+  const nodes = [...document.querySelectorAll("[data-i18n]")];
+  nodes.forEach(n => n.dataset.idHtml = n.innerHTML);
+  const phNodes = [...document.querySelectorAll("[data-i18n-ph]")];
+  phNodes.forEach(n => n.dataset.idPh = n.placeholder);
+  let lang = "id";
+  try { const saved = localStorage.getItem("lea-lang"); if (saved === "en" || saved === "id") lang = saved; } catch (e) {}
+
+  const langBtn = document.getElementById("lang-btn"), langMenu = document.getElementById("lang-menu");
+  function applyLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    nodes.forEach(n => { n.innerHTML = l === "en" && EN[n.dataset.i18n] != null ? EN[n.dataset.i18n] : n.dataset.idHtml; });
+    phNodes.forEach(n => n.placeholder = l === "en" ? EN[n.dataset.i18nPh] : n.dataset.idPh);
+    document.querySelectorAll("[data-i18n-alt]").forEach(n => n.alt = (l === "en" ? EN : ID_ALT)[n.dataset.i18nAlt] || "");
+    document.querySelectorAll("[data-i18n-aria]").forEach(n => n.setAttribute("aria-label", (l === "en" ? EN : ID_ALT)[n.dataset.i18nAria] || ""));
+    document.getElementById("lang-flag").setAttribute("href", l === "en" ? "#f-en" : "#f-id");
+    document.getElementById("lang-code").textContent = l.toUpperCase();
+    langMenu.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false"));
+    document.querySelectorAll(".wa-link").forEach(a => a.href = waUrl(S[l].chat));
+    capsShow();
+    update();
+    if (!out.hidden) buildMsg();
+    try { localStorage.setItem("lea-lang", l); } catch (e) {}
+  }
+  function closeMenu() { langMenu.hidden = true; langBtn.setAttribute("aria-expanded", "false"); }
+  langBtn.addEventListener("click", () => { const open = langMenu.hidden; langMenu.hidden = !open; langBtn.setAttribute("aria-expanded", String(open)); if (open) langMenu.querySelector('[aria-pressed="true"]').focus(); });
+  langMenu.addEventListener("click", e => { const b = e.target.closest("button[data-lang]"); if (!b) return; applyLang(b.dataset.lang); closeMenu(); langBtn.focus(); });
+  document.addEventListener("click", e => { if (!e.target.closest(".lang")) closeMenu(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !langMenu.hidden) { closeMenu(); langBtn.focus(); } });
+
+  /* ---------- pricing data ---------- */
+  const PRODUCTS = {
+    canyon: { name: () => "Canyoneering", dom: 180000, intl: 500000, per: "orang" },
+    swing:  { name: () => "Rope Swing", dom: 250000, intl: 500000, per: "orang" },
+    atv:    { name: () => S[lang].atv, dom: 250000, intl: 500000, per: "unit" },
+    camp:   { name: () => S[lang].camp, dom: 250000, intl: 400000, per: "tenda" },
+    stay:   { name: () => S[lang].stay, per: "kamar" }
+  };
+  const ROOM = { "Dengan AC": [350000, 400000], "Tanpa AC": [250000, 300000] };
+  const PICKUP = { none: null, lotim: { price: 125000, min: 2 }, loteng: { price: 175000, min: 3 }, narmada: { price: 225000, min: 3 }, mataram: { price: 250000, min: 3 } };
+  const rp = n => "IDR " + n.toLocaleString("id-ID");
+  const short = n => (n / 1000) + "K";
+  const waUrl = msg => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+  /* ---------- hero slides ---------- */
+  const bgs = [...document.querySelectorAll(".hero-bg img")];
+  const frames = [...document.querySelectorAll(".hero-frame img")];
+  const btns = [...document.querySelectorAll(".hero-index button")];
+  const capEl = document.getElementById("hero-cap"), priceEl = document.getElementById("hero-price");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, timer;
+  function capsShow() { const c = S[lang].caps[cur]; capEl.textContent = c[0]; priceEl.textContent = c[1]; }
+  function show(i) {
+    cur = (i + bgs.length) % bgs.length;
+    [bgs, frames].forEach(list => list.forEach((im, k) => im.classList.toggle("on", k === cur)));
+    btns.forEach((b, k) => b.setAttribute("aria-current", k === cur ? "true" : "false"));
+    capsShow();
+  }
+  function auto() { if (reduce) return; clearInterval(timer); timer = setInterval(() => !document.hidden && show(cur + 1), 6000); }
+  btns.forEach(b => b.addEventListener("click", () => { show(+b.dataset.i); auto(); }));
+  const hero = document.querySelector(".hero");
+  hero.addEventListener("mouseenter", () => clearInterval(timer));
+  hero.addEventListener("mouseleave", auto);
+  auto();
+
+  /* ---------- gallery ---------- */
+  const track = document.getElementById("g-track");
+  const step = dir => { const f = track.querySelector("figure"); track.scrollBy({ left: dir * (f.offsetWidth + 14), behavior: reduce ? "auto" : "smooth" }); };
+  document.getElementById("g-prev").addEventListener("click", () => step(-1));
+  document.getElementById("g-next").addEventListener("click", () => step(1));
+  track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } });
+
+  /* ---------- booking ---------- */
+  const form = document.getElementById("book-form");
+  const boxes = [...form.querySelectorAll('input[name="prod"]')];
+  const stayFields = document.getElementById("stay-fields"), atvFields = document.getElementById("atv-fields");
+  const estEl = document.getElementById("est"), err = document.getElementById("f-err");
+  const out = document.getElementById("f-out"), msgEl = document.getElementById("f-msg");
+  const date = document.getElementById("f-date");
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  date.min = today.toISOString().slice(0, 10);
+
+  document.querySelectorAll("[data-book]").forEach(a => a.addEventListener("click", () => {
+    const box = boxes.find(b => b.value === a.dataset.book);
+    if (box) { box.checked = true; update(); }
+  }));
+
+  const num = (el, def) => { const v = parseInt(el.value, 10); return v > 0 ? v : def; };
+  function state() {
+    return {
+      sel: boxes.filter(b => b.checked).map(b => b.value),
+      pax: parseInt(form.pax.value, 10) || 0,
+      pickKey: form.pick.value, pick: PICKUP[form.pick.value], guest: form.guest.value,
+      units: num(form.units, 1), nights: num(form.nights, 1), rooms: num(form.rooms, 1)
+    };
+  }
+  // night i starts on check-in + i; Saturday (6) = malam Minggu, Sunday (0) = malam Senin
+  function stayCost(dateStr, nights, rooms, type) {
+    if (!dateStr) return null;
+    const d = new Date(dateStr + "T00:00:00");
+    let sum = 0, wk = 0;
+    for (let i = 0; i < nights; i++) {
+      const day = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i).getDay();
+      const weekend = day === 6 || day === 0;
+      if (weekend) wk++;
+      sum += ROOM[type][weekend ? 1 : 0] * rooms;
+    }
+    return { sum, wk };
+  }
+  function update() {
+    const s = state(), T = S[lang];
+    const { sel, pax, pick, guest } = s;
+    stayFields.hidden = !sel.includes("stay");
+    atvFields.hidden = !sel.includes("atv");
+    document.querySelectorAll("em[data-p]").forEach(em => em.textContent = short(PRODUCTS[em.dataset.p][guest]));
+    const rows = [], notes = [];
+    let total = 0;
+    sel.forEach(k => {
+      const p = PRODUCTS[k];
+      if (k === "stay") {
+        const c = stayCost(date.value, s.nights, s.rooms, form.room.value);
+        if (!c) { notes.push(T.needDate); return; }
+        total += c.sum;
+        rows.push(`<div class="est-row"><span>${T.roomRow(T.room[form.room.value], s.rooms, s.nights, c.wk)}</span><span>${rp(c.sum)}</span></div>`);
+        notes.push(T.holiday);
+        return;
+      }
+      const qty = p.per === "unit" ? s.units : p.per === "tenda" ? Math.ceil(pax / 2) : pax;
+      const sub = p[guest] * qty; total += sub;
+      rows.push(`<div class="est-row"><span>${p.name()} × ${qty} ${T.unit(p.per, qty)}</span><span>${rp(sub)}</span></div>`);
+    });
+    if (pick) {
+      const sub = pick.price * pax; total += sub;
+      rows.push(`<div class="est-row"><span>${T.pickRow(T.pick[s.pickKey], pax)}</span><span>${rp(sub)}</span></div>`);
+    }
+    if (!sel.length) { estEl.innerHTML = `<div class="est-row"><span>${T.empty}</span></div>`; return; }
+    if (guest === "intl" && sel.some(k => ["canyon", "swing", "atv"].includes(k))) notes.push(T.intlNote);
+    let html = rows.join("");
+    if (total) html += `<div class="est-row total"><span>${T.total}</span><span>${rp(total)}</span></div><div class="est-row dp"><span>${T.dp}</span><span>${rp(Math.ceil(total / 2))}</span></div>`;
+    notes.forEach(n => html += `<div class="est-row"><span>${n}</span></div>`);
+    if (pick && pax && pax < pick.min) html += `<div class="est-row" style="color:var(--no)"><span>${T.minPick(T.pick[s.pickKey], pick.min)}</span></div>`;
+    estEl.innerHTML = html;
+  }
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+
+  function buildMsg() {
+    const s = state(), T = S[lang];
+    const d = date.value;
+    const msg = T.msg({
+      name: form.fullname.value.trim(), intl: s.guest === "intl",
+      trips: s.sel.map(k => PRODUCTS[k].name()).join(", "),
+      date: new Date(d + "T00:00:00").toLocaleDateString(T.locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+      pax: s.pax,
+      units: s.sel.includes("atv") ? s.units : 0,
+      tents: s.sel.includes("camp") ? Math.ceil(s.pax / 2) : 0,
+      room: s.sel.includes("stay") ? T.room[form.room.value] : "", rooms: s.rooms, nights: s.nights,
+      pick: s.pick ? T.pick[s.pickKey] : "", note: form.note.value.trim()
+    });
+    msgEl.textContent = msg;
+    document.getElementById("f-wa").href = waUrl(msg);
+  }
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const s = state(), T = S[lang];
+    const name = form.fullname.value.trim(), d = date.value;
+    let problem = "";
+    if (!s.sel.length) problem = T.eTrip;
+    else if (!name) { problem = T.eName; form.fullname.focus(); }
+    else if (!d) { problem = T.eDate; date.focus(); }
+    else if (d < date.min) { problem = T.ePast; date.focus(); }
+    else if (!(s.pax >= 1 && s.pax <= 50)) { problem = T.ePax; form.pax.focus(); }
+    else if (s.pick && s.pax < s.pick.min) { problem = T.minPick(T.pick[s.pickKey], s.pick.min); form.pick.focus(); }
+    err.textContent = problem;
+    if (problem) { out.hidden = true; return; }
+    buildMsg();
+    out.hidden = false;
+  });
+  document.getElementById("f-copy").addEventListener("click", async ev => {
+    const b = ev.currentTarget, T = S[lang];
+    try { await navigator.clipboard.writeText(msgEl.textContent); b.textContent = T.copied; }
+    catch { const r = document.createRange(); r.selectNodeContents(msgEl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = T.selected; }
+    setTimeout(() => (b.textContent = S[lang].copy), 2200);
+  });
+
+  applyLang(lang);
+})();
+</script>
+</body>
+</html>
